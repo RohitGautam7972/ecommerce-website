@@ -1,0 +1,11 @@
+Flask==2.3.2
+Flask-SQLAlchemy==3.0.5
+Flask-Login==0.6.2
+Flask-WTF==1.1.1
+Flask-Migrate==4.0.5
+psycopg2-binary==2.9.9
+pandas==2.2.3
+WTForms==3.0.0
+Werkzeug==2.3.6
+intasend-python==1.0.7
+gunicorn-25.1.0
