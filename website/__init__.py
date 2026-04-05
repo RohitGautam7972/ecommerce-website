@@ -1,6 +1,6 @@
 import os 
 import sys 
-
+from dotenv import load_dotenv
 from flask import Flask, render_template
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager
@@ -15,12 +15,16 @@ def create_database():
 
 
 def create_app():
+    load_dotenv()
     app = Flask(__name__)
-    app.config['SECRET_KEY'] = 'ecommerce-website'
+    #app.config['SECRET_KEY'] = 'ecommerce-website'
+    app.config['SECRET_KEY'] = os.getenv("SECRET_KEY")
     basedir = os.path.abspath(os.path.dirname(__file__))
-    app.config['SQLALCHEMY_DATABASE_URI'] = "postgresql://postgres:1234@127.0.0.1:5432/ecommerce_db"
+    #app.config['SQLALCHEMY_DATABASE_URI'] = "postgresql://postgres:1234@127.0.0.1:5432/ecommerce_db"
+    app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv("DATABASE_URL")
 
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+    
     
     db.init_app(app)
 
